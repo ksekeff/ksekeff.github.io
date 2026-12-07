@@ -1,12 +1,23 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-br" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
     <title>Kalil Sekeff</title>
     <meta name="description" content="Currículo online de Kalil Sekeff — Engenheiro de Plataforma" />
     <meta name="keywords" content="curriculo, engenheiro de plataforma, devops, cloud, kalil sekeff" />
     <link rel="shortcut icon" href="images/Kalil.jpg" />
+    <script>
+      try {
+        const savedTheme = localStorage.getItem("portfolio-theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch (error) {
+        console.warn("Não foi possível carregar o tema salvo.", error);
+      }
+    </script>
     <!-- Bootstrap 5.3 -->
     <link
       rel="stylesheet"
@@ -35,6 +46,18 @@
             <span>Cientista de Dados</span>
           </div>
 
+          <div class="theme-controls">
+            <button
+              class="theme-toggle"
+              id="theme-toggle"
+              type="button"
+              aria-pressed="true"
+            >
+              <i class="bi bi-moon-stars-fill" aria-hidden="true"></i>
+              <span>Modo escuro</span>
+            </button>
+          </div>
+
           <div class="sidebar-section">
             <h6>Contato</h6>
             <div class="info-item">
@@ -51,7 +74,7 @@
             </div>
             <div class="info-item">
               <i class="bi bi-globe2"></i>
-              <span>Brasileiro · 35 anos</span>
+              <span>Brasileiro · <span id="age" data-birth-date="1991-09-28">35 anos</span></span>
             </div>
           </div>
 
@@ -74,7 +97,7 @@
             <h6>Habilidades</h6>
 
             <div class="skill-group">
-              <div class="skill-group-label" style="color:#90b8ff;">
+              <div class="skill-group-label label-cloud">
                 <i class="bi bi-cloud-fill"></i> Cloud &amp; Infra
               </div>
               <div class="skill-tags">
@@ -87,7 +110,7 @@
             </div>
 
             <div class="skill-group">
-              <div class="skill-group-label" style="color:#ffc87a;">
+              <div class="skill-group-label label-auto">
                 <i class="bi bi-gear-fill"></i> Automação &amp; CI/CD
               </div>
               <div class="skill-tags">
@@ -100,7 +123,7 @@
             </div>
 
             <div class="skill-group">
-              <div class="skill-group-label" style="color:#75d49b;">
+              <div class="skill-group-label label-obs">
                 <i class="bi bi-activity"></i> Observabilidade
               </div>
               <div class="skill-tags">
@@ -111,7 +134,7 @@
             </div>
 
             <div class="skill-group">
-              <div class="skill-group-label" style="color:#c8a8ff;">
+              <div class="skill-group-label label-dev">
                 <i class="bi bi-code-slash"></i> Dev &amp; Dados
               </div>
               <div class="skill-tags">
@@ -122,7 +145,7 @@
             </div>
 
             <div class="skill-group">
-              <div class="skill-group-label" style="color:#ff9a9a;">
+              <div class="skill-group-label label-itsm">
                 <i class="bi bi-headset"></i> ITSM
               </div>
               <div class="skill-tags">
@@ -142,13 +165,12 @@
 
         <!-- ══ MAIN CONTENT ═════════════════════════════════════ -->
         <main class="col-12 col-md-9 col-xl-10 main-content">
-
           <!-- Sobre -->
           <div class="cv-card">
             <p class="section-title">
               <i class="bi bi-person-circle text-primary me-1"></i> Sobre mim
             </p>
-            <p class="text-secondary" style="font-size:0.9rem; line-height:1.7;">
+            <p class="intro-copy">
               Olá, me chamo <strong>Kalil Sekeff</strong>. Sou Engenheiro de Plataforma com
               experiência em infraestrutura on-premise e cloud, automação, observabilidade e CI/CD.
               Tenho interesse crescente em Inteligência Artificial aplicada à gestão e concluí
@@ -355,6 +377,13 @@
 
               <div class="col">
                 <div class="skill-card">
+                  <i class="bi bi-cpu-fill skill-card-icon" aria-hidden="true"></i>
+                  <span>IA</span>
+                </div>
+              </div>
+
+              <div class="col">
+                <div class="skill-card">
                   <img src="images/service/sql.png" alt="SQL" />
                   <span>SQL</span>
                 </div>
@@ -410,5 +439,67 @@
 
     <!-- Bootstrap 5 JS (sem jQuery) -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const themeToggle = document.getElementById("theme-toggle");
+      const ageDisplay = document.getElementById("age");
+
+      function applyTheme(theme) {
+        const isDark = theme === "dark";
+        document.documentElement.dataset.theme = theme;
+        themeToggle.innerHTML = isDark
+          ? '<i class="bi bi-moon-stars-fill" aria-hidden="true"></i><span>Modo escuro</span>'
+          : '<i class="bi bi-sun-fill" aria-hidden="true"></i><span>Modo claro</span>';
+        themeToggle.setAttribute("aria-pressed", String(isDark));
+        themeToggle.setAttribute(
+          "aria-label",
+          isDark ? "Alternar para modo claro" : "Alternar para modo escuro"
+        );
+
+        try {
+          localStorage.setItem("portfolio-theme", theme);
+        } catch (error) {
+          console.warn("Não foi possível salvar o tema escolhido.", error);
+        }
+      }
+
+      applyTheme(document.documentElement.dataset.theme);
+      themeToggle.addEventListener("click", () => {
+        const nextTheme =
+          document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        applyTheme(nextTheme);
+      });
+
+      function calculateAge(birthDate, today = new Date()) {
+        const [year, month, day] = birthDate.split("-").map(Number);
+        let age = today.getFullYear() - year;
+        const hasHadBirthday =
+          today.getMonth() + 1 > month ||
+          (today.getMonth() + 1 === month && today.getDate() >= day);
+
+        return hasHadBirthday ? age : age - 1;
+      }
+
+      function updateAge() {
+        ageDisplay.textContent = `${calculateAge(ageDisplay.dataset.birthDate)} anos`;
+      }
+
+      function scheduleAgeUpdate() {
+        const now = new Date();
+        const tomorrow = new Date(
+          now.getFullYear(),
+          now.getMonth(),
+          now.getDate() + 1
+        );
+
+        window.setTimeout(() => {
+          updateAge();
+          scheduleAgeUpdate();
+        }, tomorrow.getTime() - now.getTime());
+      }
+
+      updateAge();
+      scheduleAgeUpdate();
+      window.addEventListener("focus", updateAge);
+    </script>
   </body>
 </html>

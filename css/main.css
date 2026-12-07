@@ -1,11 +1,41 @@
 :root {
   --accent: #0d6efd;
-  --sidebar-bg: #1a1d23;
+  --accent-text: #8ab4f8;
+  --page-bg: #111318;
+  --sidebar-bg: #171a21;
   --sidebar-text: #c9d1d9;
+  --sidebar-title: #fff;
+  --sidebar-muted: #858e9b;
+  --sidebar-border: #2d3139;
+  --surface-bg: #1b1f27;
+  --surface-border: #2d333d;
+  --text-primary: #e6eaf0;
+  --text-secondary: #a3adba;
+  --section-line: #343b47;
+  --skill-card-bg: #222832;
+  --skill-card-text: #d5dce5;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --page-bg: #d9dee5;
+  --sidebar-bg: #e0e5eb;
+  --sidebar-text: #394556;
+  --sidebar-title: #17202d;
+  --sidebar-muted: #687486;
+  --sidebar-border: #d3dae2;
+  --surface-bg: #e5e9ef;
+  --surface-border: #c8d0da;
+  --text-primary: #212529;
+  --text-secondary: #6c757d;
+  --section-line: #c5cdd7;
+  --skill-card-bg: #e1e6ed;
+  --skill-card-text: #495057;
 }
 
 body {
-  background: #f1f3f6;
+  background: var(--page-bg);
+  color: var(--text-primary);
   font-family: "Segoe UI", system-ui, sans-serif;
 }
 
@@ -37,7 +67,7 @@ body {
 .sidebar h1 {
   font-size: 1.4rem;
   font-weight: 700;
-  color: #fff;
+  color: var(--sidebar-title);
   text-align: center;
   margin-bottom: 0.25rem;
 }
@@ -67,8 +97,8 @@ body {
   font-size: 0.65rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: #6c757d;
-  border-bottom: 1px solid #2d3139;
+  color: var(--sidebar-muted);
+  border-bottom: 1px solid var(--sidebar-border);
   padding-bottom: 0.4rem;
   margin-bottom: 0.85rem;
 }
@@ -83,7 +113,7 @@ body {
 }
 
 .sidebar .info-item i {
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 0.9rem;
   min-width: 16px;
 }
@@ -94,7 +124,7 @@ body {
 }
 
 .sidebar .info-item a:hover {
-  color: #fff;
+  color: var(--sidebar-title);
 }
 
 /* ── Skill categories ────────────────────────── */
@@ -138,16 +168,119 @@ body {
 .tag-dev   { background: rgba(111,66,193,0.15); color: #c8a8ff; border-color: rgba(111,66,193,0.3); }
 .tag-itsm  { background: rgba(220,53,69,0.12);  color: #ff9a9a; border-color: rgba(220,53,69,0.25); }
 
+.label-cloud { color: #90b8ff; }
+.label-auto { color: #ffc87a; }
+.label-obs { color: #75d49b; }
+.label-dev { color: #c8a8ff; }
+.label-itsm { color: #ff9a9a; }
+
+[data-theme="light"] {
+  --accent: #084298;
+  --accent-text: #084298;
+  --sidebar-text: #344154;
+  --sidebar-muted: #526071;
+  --text-secondary: #515c69;
+}
+
+.text-primary {
+  color: var(--accent-text) !important;
+}
+
+[data-theme="light"] .sidebar .role-badge span {
+  background: #d6e3f7;
+  color: #084298;
+  border-color: #91afe0;
+}
+
+[data-theme="light"] .tag-cloud {
+  background: #d6e3f7;
+  border-color: #87a7d8;
+}
+
+[data-theme="light"] .tag-auto {
+  background: #ead9b9;
+  border-color: #cda85f;
+}
+
+[data-theme="light"] .tag-obs {
+  background: #d3e6d9;
+  border-color: #79b188;
+}
+
+[data-theme="light"] .tag-dev {
+  background: #ded5ed;
+  border-color: #a48bc9;
+}
+
+[data-theme="light"] .tag-itsm {
+  background: #edd6d9;
+  border-color: #cf8b94;
+}
+
+[data-theme="light"] .tag-cloud,
+[data-theme="light"] .label-cloud {
+  color: #084298;
+}
+
+[data-theme="light"] .tag-auto,
+[data-theme="light"] .label-auto {
+  color: #7a3e00;
+}
+
+[data-theme="light"] .tag-obs,
+[data-theme="light"] .label-obs {
+  color: #116b39;
+}
+
+[data-theme="light"] .tag-dev,
+[data-theme="light"] .label-dev {
+  color: #5c2ca5;
+}
+
+[data-theme="light"] .tag-itsm,
+[data-theme="light"] .label-itsm {
+  color: #9b1c2a;
+}
+
 /* ── Main Content ────────────────────────────── */
 .main-content {
   padding: 2rem 2rem 3rem;
+}
+
+.theme-controls {
+  display: flex;
+  justify-content: center;
+  margin: 0 0 1.5rem;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 999px;
+  background: var(--surface-bg);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+}
+
+.theme-toggle:focus-visible {
+  outline: 3px solid rgba(13, 110, 253, 0.45);
+  outline-offset: 2px;
 }
 
 .section-title {
   font-size: 0.65rem;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: #6c757d;
+  color: var(--text-secondary);
   margin-bottom: 1rem;
   display: flex;
   align-items: center;
@@ -158,7 +291,7 @@ body {
   content: "";
   flex: 1;
   height: 1px;
-  background: #dee2e6;
+  background: var(--section-line);
 }
 
 /* ── Timeline ────────────────────────────────── */
@@ -174,7 +307,7 @@ body {
   top: 0;
   bottom: 0;
   width: 2px;
-  background: #dee2e6;
+  background: var(--section-line);
 }
 
 .timeline-item {
@@ -191,7 +324,7 @@ body {
   height: 10px;
   border-radius: 50%;
   background: var(--accent);
-  border: 2px solid #fff;
+  border: 2px solid var(--surface-bg);
   box-shadow: 0 0 0 2px var(--accent);
 }
 
@@ -216,34 +349,34 @@ body {
 .timeline-item h5 {
   font-size: 0.9rem;
   font-weight: 600;
-  color: #212529;
+  color: var(--text-primary);
   margin: 0;
 }
 
 .timeline-item .ti-period {
   font-size: 0.72rem;
-  color: #6c757d;
+  color: var(--text-secondary);
   white-space: nowrap;
 }
 
 .timeline-item .ti-org {
   font-size: 0.78rem;
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 500;
   margin-bottom: 0.3rem;
 }
 
 .timeline-item p {
   font-size: 0.82rem;
-  color: #6c757d;
+  color: var(--text-secondary);
   margin: 0;
   line-height: 1.55;
 }
 
 /* ── Skills grid ──────────────────────────────── */
 .skill-card {
-  background: #fff;
-  border: 1px solid #e9ecef;
+  background: var(--skill-card-bg);
+  border: 1px solid var(--surface-border);
   border-radius: 12px;
   padding: 1rem 0.75rem;
   text-align: center;
@@ -262,21 +395,36 @@ body {
   margin-bottom: 0.5rem;
 }
 
+.skill-card-icon {
+  display: block;
+  height: 44px;
+  margin-bottom: 0.5rem;
+  color: var(--accent-text);
+  font-size: 2rem;
+  line-height: 44px;
+}
+
 .skill-card span {
   display: block;
   font-size: 0.72rem;
   font-weight: 600;
-  color: #495057;
+  color: var(--skill-card-text);
 }
 
 /* ── Card sections ──────────────────────────── */
 .cv-card {
-  background: #fff;
+  background: var(--surface-bg);
   border-radius: 14px;
-  border: 1px solid #e9ecef;
+  border: 1px solid var(--surface-border);
   padding: 1.5rem;
   margin-bottom: 1.5rem;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.intro-copy {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.7;
 }
 
 /* ── New badge ───────────────────────────────── */
